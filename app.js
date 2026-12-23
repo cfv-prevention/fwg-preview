@@ -4,12 +4,12 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 /* ---------- navigation ---------- */
 const VIEWS=[['map','Map'],['counts','Two counts'],['regions','Regions'],['method','How we count'],['country','A country\u2019s page'],['nigeria','Nigeria (pilot)'],['share','Share data'],['prevent','Prevention'],['watch','Observatories'],['library','Library'],['about','About us'],['plan','What we built on']];
-$('#nav').innerHTML=VIEWS.map(([k,t])=>`<a href="#${k}">${t}</a>`).join('');
+const GROUPS=[['map','The map',['map','nigeria']],['evidence','The evidence',['counts','regions','watch']],['prevent','Prevention',['prevent']],['partners','For partners',['method','share','library','country']],['about','About us',['about']]];const LBL={map:'Map',nigeria:'Nigeria',counts:'Two counts',regions:'Regions',watch:'Who counts',method:'How we count',share:'Share data',library:'Library',country:'Sample country page'};const grpOf=v=>GROUPS.find(g=>g[2].includes(v))||null;$('#nav').innerHTML=GROUPS.map(([k,t,vs])=>`<a href="#${vs[0]}" data-g="${k}">${t}</a>`).join('');
 let view='map';
 function route(){
   const h=location.hash.slice(1);view=VIEWS.some(v=>v[0]===h)?h:'map';
   $$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+view));
-  $$('#nav a').forEach(a=>{const on=a.hash==='#'+view;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)a.parentNode.scrollTo({left:a.offsetLeft-60})});
+  {const g=grpOf(view);$$('#nav a').forEach(a=>{const on=!!g&&a.dataset.g===g[0];on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});const sn=$('#subnav'),many=!!g&&g[2].length>1;sn.innerHTML=many?g[2].map(v=>`<a href="#${v}"${v===view?' aria-current="page"':''}>${LBL[v]}</a>`).join(''):'';sn.style.display=many?'flex':'none';}
   scrollTo(0,0);if(view==='country')country();if(view==='regions')region();if(view==='map')wake();
 }
 addEventListener('hashchange',route);
