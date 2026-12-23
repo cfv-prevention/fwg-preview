@@ -43,7 +43,8 @@ nav a[aria-current]{border-color:var(--o);font-weight:700}
 </style>
 <div style="background:#FF8B65;color:#003E4F;font:700 15px Georgia,serif;text-align:center;padding:8px 12px">Preview for the Femicide Watch Global Advisory Board. Not published. Please do not share this link.</div>
 <header class="top"><div class="w"><img src="fw-white.png" alt="Femicide Watch"><b>Global</b><button id="leave">Leave this page quickly</button></div></header>
-<nav aria-label="Main"><div class="w" id="nav"></div></nav>
+<style>#subnav{display:none;gap:2px;background:var(--dd);overflow-x:auto;scrollbar-width:none}#subnav a{flex:none;color:#fff;text-decoration:none;font:500 15px Lora,serif;padding:9px 12px;border-bottom:3px solid transparent}#subnav a[aria-current]{border-color:var(--p);font-weight:700}.tz{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}.tz a{display:block;background:#fff;border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink);border:1.5px solid var(--b)}.tz a:hover{border-color:var(--d)}.tz b{display:block;font:700 19px/1.25 Lora,serif;color:var(--d);margin-bottom:6px}.tz span{font-size:16px;line-height:1.45}</style>
+<nav aria-label="Main"><div class="w" id="nav"></div><div class="w" id="subnav" aria-label="In this section"></div></nav>
 <div id="cover" role="dialog" aria-label="Neutral page"><h2 style="font-family:Arial">Weekly weather</h2><p>Light cloud, some sun in the afternoon. Mild wind from the west.</p><button id="back" style="font-family:Arial">Back to the prototype</button></div>
 
 <!-- MAP -->
@@ -78,6 +79,13 @@ nav a[aria-current]{border-color:var(--o);font-weight:700}
  <div class="big"><div class="w"><div><b>47,000</b><span>women and girls killed by a partner or family member in 2025</span></div><div><b>129</b><span>every day</span></div><div><b>5</b><span>every hour</span></div></div></div></div>
  <div class="band"><div class="w"><h2>The risk is highest in Africa, and the data is thinnest there too</h2><p>Killings by a partner or family member per 100,000 women and girls in 2025. Only 11 of 58 countries and territories in Africa have reported these figures even once since 2010. That is why a map from civil society matters.</p><div class="rates" id="rates"></div>
  <p class="note">Source: <a href="https://www.unodc.org/documents/data-and-analysis/briefs/Femicide_Brief_2026.pdf">UNODC and UN Women, Femicides in 2025</a>. The figures are estimates.</p></div></div>
+<div class="band pale"><div class="w"><h2>Why it matters</h2><div class="tz">
+<a href="#counts"><b>No single source finds every woman</b><span>States and civil society count different women. The gap is a finding in itself.</span></a>
+<a href="#prevent"><b>From counting to preventing</b><span>Partner killings rarely come out of nowhere. Each watch asks its government for change.</span></a>
+<a href="#nigeria"><b>Country pages</b><span>Nigeria is the first, built with DOHS Cares Foundation. More follow as partners say yes.</span></a>
+<a href="#share"><b>Join the network</b><span>Take part with open sources or with case files. Your data stays yours.</span></a>
+<a href="#about"><b>Built on a UN call</b><span>Dubravka &Scaron;imonovi&#263; called for a femicide watch in every country in 2015. Meet our Advisory Board.</span></a>
+</div></div></div>
 </section>
 
 <!-- TWO COUNTS -->
@@ -247,5 +255,5 @@ textarea{width:100%;min-height:270px;font:15px/1.5 ui-monospace,Menlo,monospace;
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body></html>
