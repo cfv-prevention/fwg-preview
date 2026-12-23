@@ -3,7 +3,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- navigation ---------- */
-const VIEWS=[['map','Map'],['counts','Two counts'],['regions','Regions'],['method','How we count'],['country','A country\u2019s page'],['nigeria','Nigeria (pilot)'],['share','Share data'],['prevent','Prevention'],['watch','Observatories'],['library','Library'],['plan','What we built on']];
+const VIEWS=[['map','Map'],['counts','Two counts'],['regions','Regions'],['method','How we count'],['country','A country\u2019s page'],['nigeria','Nigeria (pilot)'],['share','Share data'],['prevent','Prevention'],['watch','Observatories'],['library','Library'],['about','About us'],['plan','What we built on']];
 $('#nav').innerHTML=VIEWS.map(([k,t])=>`<a href="#${k}">${t}</a>`).join('');
 let view='map';
 function route(){
@@ -132,7 +132,7 @@ $('#quiz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{q,i
 const REG=['North','Coast','Lakes','Capital','Hills','South'],RELS=['Ex-partner','Partner','Family','Acquaintance','Stranger','Unknown'];
 const COL=['case_no','year','region','age','relationship','category','method','prior_violence','legal_status','source','notes'];
 let sd=11;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},pickw=(a,w)=>{let r=rnd()*w.reduce((x,y)=>x+y);for(let i=0;i<a.length;i++)if((r-=w[i])<0)return a[i];return a[0]};
-let DATA=[];[2020,2021,2022,2023,2024,2025].forEach((y,yi)=>{for(let i=0;i<[8,11,9,12,10,9][yi];i++){const rel=pickw(RELS,[30,30,14,10,4,6]);DATA.push({case_no:`SL-${y}-${String(i+1).padStart(2,'0')}`,year:y,region:pickw(REG,[8,14,10,34,3,20]),age:18+Math.floor(rnd()*66),relationship:rel,category:rnd()<.07?4:rel.includes('artner')?1:rel==='Family'?2:3,method:pickw(['Sharp force','Strangulation','Blunt force','Firearm','Unknown'],[4,3,2,2,1]),prior_violence:pickw(['Yes','No','Unknown'],[5,2,4]),legal_status:pickw(['Convicted','Under investigation','Unsolved','Perpetrator dead'],[6,2,1,2]),source:pickw(['Media','Judgment','Access to records'],[5,4,1])})}});
+let DATA=[];[2020,2021,2022,2023,2024,2025].forEach((y,yi)=>{for(let i=0;i<[8,11,9,12,10,9][yi];i++){const rel=pickw(RELS,[30,30,14,10,4,6]);DATA.push({case_no:`SL-${y}-${String(i+1).padStart(2,'0')}`,year:y,region:pickw(REG,[8,14,10,34,3,20]),age:18+Math.floor(rnd()*66),relationship:rel,category:rnd()<.07?4:rel.includes('artner')?1:rel==='Family'?2:3,method:pickw(['Sharp force','Strangulation','Blunt force','Firearm','Unknown'],[4,3,2,2,1]),prior_violence:pickw(['Yes','No','Unknown'],[5,2,4]),legal_status:rel==='Unknown'?pickw(['Unsolved','Under investigation','Unsolved','Under investigation'],[6,2,1,2]):pickw(['Convicted','Under investigation','Unsolved','Perpetrator dead'],[6,2,1,2]),source:pickw(['Media','Judgment','Access to records'],[5,4,1])})}});
 const SAMPLE=[COL.join(','),
 'SL-2026-01,2026,Capital,41,Ex-partner,1,Sharp force,Yes,Under investigation,Media,Separated two months before',
 'SL-2026-02,2026,Coast,29,Partner,1,Strangulation,Unknown,Convicted,Judgment,',
