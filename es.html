@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Femicide Watch Global: preview for the Advisory Board</title>
+<meta name="claude:search" content="Clickable prototype of a global femicide data platform built by civil society. Turn a globe of partner countries, compare state and civil society counts, sort a case into the right category, load a sample file, run checks, choose permissions and see the public country page change. Dark teal and coral, serif type. Also: femicide map, observatory website mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--d:#00556B;--dd:#003E4F;--o:#FF8B65;--p:#FFBBA4;--pp:#FFEBE2;--t:#397B8D;--b:#ABC7CF;--l:#E3EDF0;--ink:#12333D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Times New Roman",Times,serif;overflow-x:clip}
+h1,h2,h3,button,select,.lora,nav a{font-family:Lora,Georgia,serif}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.07;margin:0;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.12;margin:0 0 12px;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--d)}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.band{padding:44px 0}.dark{background:var(--d);color:#fff}.dark a{color:#fff}.pale{background:var(--l)}.peach{background:var(--pp)}
+button,select,.btn{font-size:16px;min-height:44px;border-radius:999px;border:1.5px solid var(--d);background:#fff;color:var(--d);padding:0 18px;cursor:pointer;font-weight:700}
+.go{background:var(--d);color:#fff}.dark .go,.hot{background:var(--o);color:var(--dd);border-color:var(--o)}
+[aria-pressed=true],[aria-selected=true]{background:var(--d);color:#fff}
+.dark button[aria-pressed=true]{background:var(--p);color:var(--dd);border-color:var(--p)}.dark button:not([aria-pressed=true]):not(.hot){background:transparent;color:#fff;border-color:#ffffff80}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.note{font-size:15px;color:#3b5a63}.dark .note{color:#d6e6ea}
+.fake{display:inline-block;background:var(--p);color:var(--dd);font:700 14px Lora,serif;padding:5px 12px;border-radius:6px}
+.view{display:none}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--dd);color:#fff}
+.top .w{display:flex;align-items:center;gap:14px;padding-block:12px}.top img{height:46px;width:auto}
+.top b{font:500 22px Lora,serif}.top button{margin-left:auto;max-width:150px;min-width:0;background:var(--o);border-color:var(--o);color:var(--dd);font-size:15px;line-height:1.15;padding:6px 14px}
+nav{position:sticky;top:0;z-index:5;background:var(--d)}
+nav div{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px}
+nav a{flex:none;color:#fff;text-decoration:none;font-size:16px;font-weight:500;padding:12px 13px;border-bottom:4px solid transparent}
+nav a[aria-current]{border-color:var(--o);font-weight:700}
+#cover{display:none;position:fixed;inset:0;background:#fff;z-index:99;padding:24px;font-family:Arial,sans-serif;color:#222}
+</style>
+<div style="background:#FF8B65;color:#003E4F;font:700 15px Georgia,serif;text-align:center;padding:8px 12px">Preview for the Femicide Watch Global Advisory Board. Not published. Please do not share this link.</div>
+<header class="top"><div class="w"><img src="fw-white.png" alt="Femicide Watch"><b>Global</b><button id="leave">Leave<span class="wide-only"> this page</span> quickly</button><a class="lang" data-noes href="index.html" hreflang="en" onclick="this.href='index.html'+location.hash">English</a></div></header>
+<style>#subnav{display:none;gap:2px;background:var(--dd);overflow-x:auto;scrollbar-width:none}#subnav a{flex:none;color:#fff;text-decoration:none;font:500 15px Lora,serif;padding:9px 12px;border-bottom:3px solid transparent}#subnav a[aria-current]{border-color:var(--p);font-weight:700}.tz{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:14px}.tz a{display:block;background:#fff;border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink);border:1.5px solid var(--b)}.tz a:hover{border-color:var(--d)}.tz b{display:block;font:700 19px/1.25 Lora,serif;color:var(--d);margin-bottom:6px}.tz span{font-size:16px;line-height:1.45}</style>
+<nav aria-label="Main"><div class="w" id="nav"></div><div class="w" id="subnav" aria-label="In this section"></div></nav>
+<div id="cover" role="dialog" aria-label="Neutral page"><h2 style="font-family:Arial">Weekly weather</h2><p>Light cloud, some sun in the afternoon. Mild wind from the west.</p><button id="back" style="font-family:Arial">Back to the prototype</button></div>
+
+<!-- MAP -->
+<style>
+.hero{padding:30px 0 0;overflow:hidden}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center}
+.hero h1{margin-bottom:14px}.hero .lead{font-size:20px}
+#globe{display:block;width:100%;aspect-ratio:1;max-height:620px;touch-action:pan-y;cursor:grab}
+.card{background:#fff;color:var(--ink);border-radius:14px;padding:18px 20px;margin-top:16px;min-height:190px}
+.dark .card button.go:not([aria-pressed=true]):not(.hot){background:var(--d);color:#fff;border-color:var(--d)}.dark .card a{color:var(--d)}.card h3{color:var(--d);font-size:24px}.card .tag{font:700 14px Lora,serif;color:var(--t);margin:0 0 4px}
+#lists select{border-radius:10px;width:100%;margin-top:14px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin:10px 0 0;padding:0;list-style:none}.key i{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.big{background:var(--o);color:var(--dd);margin-top:30px}
+.big .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:22px}
+.big b{display:block;font:700 clamp(30px,5vw,54px)/1 Lora,serif}.big span{font-size:16px}
+.rates{display:grid;gap:12px;margin:18px 0}.rates div{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:center;font-weight:700}
+.bar{height:34px;border-radius:6px;background:var(--d);color:#fff;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;font:700 17px Lora,serif}
+@media(max-width:820px){.hg{grid-template-columns:1fr;gap:8px}#globe{max-width:440px;margin:0 auto}}
+</style>
+<main>
+<section class="view" id="v-map">
+ <div class="hero dark"><div class="w hg">
+  <div>
+   <h1>One map. Many femicide watches.</h1>
+   <p class="lead">Civil society counts the women that official statistics miss. This is where those counts meet, so that the next killing can be prevented.</p>
+   <div class="row" role="group" aria-label="What the map shows"><button data-lens="net" aria-pressed="true">Our network</button><button data-lens="law" aria-pressed="false">Femicide laws</button><button data-lens="hom" aria-pressed="false">Women killed</button><button data-lens="un" aria-pressed="false">By partner or family</button><button data-flat aria-pressed="false">Flat map</button></div>
+   <div id="lists"><select id="pick" aria-label="Choose a country"></select></div>
+   <div class="card" id="cc" aria-live="polite"></div>
+  </div>
+  <div><canvas id="globe" role="img" aria-label="Globe with partner countries. Use the list to choose a country."></canvas><ul class="key" id="key"></ul></div>
+ </div>
+ <div class="big"><div class="w"><div><b>47,000</b><span>women and girls killed by a partner or family member in 2025</span></div><div><b>129</b><span>every day</span></div><div><b>5</b><span>every hour</span></div><p class="src">Estimates from UNODC and UN Women, Femicides in 2025.</p></div></div></div>
+ <div class="band"><div class="w"><h2>The risk is highest in Africa, and the data is thinnest there too</h2><p>Killings by a partner or family member per 100,000 women and girls in 2025. Only 11 of 58 countries and territories in Africa have reported these figures even once since 2010. That is why a map from civil society matters.</p><div class="rates" id="rates"></div>
+ <p class="note">Source: <a href="https://www.unodc.org/documents/data-and-analysis/briefs/Femicide_Brief_2026.pdf">UNODC and UN Women, Femicides in 2025</a>. The figures are estimates.</p></div></div>
+<div class="band pale"><div class="w"><h2>Why it matters</h2><div class="tz">
+<a href="#counts"><b>No single source finds every woman</b><span>States and civil society count different women. The gap is a finding in itself.</span></a>
+<a href="#prevent"><b>From counting to preventing</b><span>Partner killings rarely come out of nowhere. Each watch asks its government for change.</span></a>
+<a href="#nigeria"><b>Country pages</b><span>Nigeria is the first, built with DOHS Cares Foundation. More follow as partners say yes.</span></a>
+<a href="#share"><b>Join the network</b><span>Take part with open sources or with case files. Your data stays yours.</span></a>
+<a href="#about"><b>Built on a UN call</b><span>Dubravka &Scaron;imonovi&#263; called for a femicide watch in every country in 2015. Meet our Advisory Board.</span></a>
+</div></div></div>
+</section>
+
+<!-- WHY -->
+<style>
+#v-why .lead{font-size:20px;max-width:60ch}
+.wy-hero{padding:56px 0 48px}
+.wy-big{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 22px;margin-top:26px}
+.wy-big b{font:700 clamp(64px,11vw,132px)/.9 Lora,serif;color:var(--o);font-variant-numeric:tabular-nums}
+.wy-big span{font-size:20px;max-width:26ch;padding-bottom:10px}
+.wy-sec{padding:56px 0;border-top:1px solid var(--l)}
+.wy-k{display:inline-block;font:700 13px Lora,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--t);margin-bottom:8px}
+.dark .wy-k{color:var(--p)}
+.wy-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:center}
+@media(max-width:820px){.wy-grid{grid-template-columns:1fr;gap:22px}}
+.pb{display:grid;gap:18px}
+.pb .l{display:flex;justify-content:space-between;font:700 17px Lora,serif;margin-bottom:6px}
+.pb .t{height:44px;background:var(--l);border-radius:8px;overflow:hidden}
+.pb .f{height:100%;width:0;background:var(--d);border-radius:8px;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.pb .f.o{background:var(--o)}
+.pb .v{font-variant-numeric:tabular-nums}
+.field{display:grid;grid-template-columns:repeat(25,1fr);gap:5px;max-width:560px}
+.field i{display:block;aspect-ratio:1;border-radius:50%;background:var(--b);opacity:0;transform:scale(.3);transition:opacity .35s,transform .35s,background .5s}
+.field i.in{opacity:1;transform:none}.field i.c{background:var(--o)}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:15px}.lgd i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.twin>div{background:var(--l);border-radius:14px;padding:18px}.twin>div.o{background:var(--pp)}
+.twin b{display:block;font:700 54px/1 Lora,serif;color:var(--d);font-variant-numeric:tabular-nums}
+.row10{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.row10 i{width:26px;height:26px;border-radius:50%;background:var(--d);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.o .row10 i{background:var(--o)}.row10 i.in{opacity:1;transform:none}.row10 i.ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--o)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.nums>div{border-top:4px solid var(--o);padding-top:12px}
+.nums b{display:block;font:700 clamp(40px,6vw,64px)/1 Lora,serif;color:var(--d);font-variant-numeric:tabular-nums}
+@media(max-width:700px){.nums{grid-template-columns:1fr}}
+.wy-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.wy-cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font:700 16px Lora,serif;text-decoration:none;background:var(--o);color:var(--dd)}
+.wy-cta a+a{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff90}
+.steps{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;align-items:end;height:120px;margin:22px 0 8px}
+.steps i{display:block;background:var(--p);border-radius:6px 6px 0 0;height:0;transition:height .5s}
+.steps i:nth-child(n+5){background:var(--o)}
+.plq{display:grid;grid-template-columns:repeat(auto-fill,minmax(14px,1fr));gap:4px;max-width:620px}
+.plq i{display:block;height:22px;border-radius:2px;background:#ffffff;opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .4s}
+.plq i.in{opacity:.92;transform:none}
+.cmp{margin-top:18px;display:grid;gap:12px}
+.cmp>div{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}
+.cmp .dd{display:flex;gap:6px;flex-wrap:wrap}
+.cmp .dd i{width:22px;height:22px;border-radius:50%;background:var(--o);opacity:0;transition:opacity .4s,background .6s,box-shadow .6s}
+.cmp .dd i.in{opacity:1}.cmp .dd i.miss{background:transparent;box-shadow:inset 0 0 0 2px var(--o)}
+.cmp small{display:block;font-size:14px;color:#3b5a63}
+.pubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;margin-top:20px}
+.pub{text-decoration:none;color:var(--ink);display:block}
+.cov{aspect-ratio:3/4;border-radius:6px 12px 12px 6px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:var(--d);box-shadow:inset 6px 0 0 rgba(0,0,0,.18),0 8px 20px rgba(0,62,79,.18);transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.cov::after{content:"";position:absolute;right:-30px;top:-30px;width:88px;height:88px;border-radius:50%;background:var(--o);opacity:.9}
+.cov.o{background:var(--o);color:var(--dd)}.cov.o::after{background:var(--d)}.cov.p{background:var(--pp);color:var(--dd)}.cov.p::after{background:var(--o)}
+.cov small{font:700 12px Lora,serif;letter-spacing:.1em;text-transform:uppercase;opacity:.85;position:relative;z-index:1;max-width:70%}
+.cov b{font:700 21px/1.2 Lora,serif;position:relative;z-index:1}
+.pub:hover .cov{transform:translateY(-6px) rotate(-1deg);box-shadow:inset 6px 0 0 rgba(0,0,0,.18),0 16px 30px rgba(0,62,79,.25)}
+.pub p{margin:10px 0 0;font-size:15px;line-height:1.45}.pub .tg{font:700 13px Lora,serif;color:var(--t)}
+</style>
+<section class="view" id="v-why">
+<div class="dark wy-hero"><div class="w">
+ <span class="wy-k">Why we count &middot; Denmark as an example</span>
+ <h1>Every number is a woman who could have been protected</h1>
+ <p class="lead" style="margin-top:14px">Femicide is the most extreme end of violence against women. Denmark shows that it happens even in one of the most gender-equal countries in the world, and that no single source sees it all.</p>
+ <div class="wy-big"><b data-count="400" data-suffix="+">0</b><span>women killed in Denmark since 2000, registered by Femicide Watch Denmark</span></div>
+</div></div>
+
+<div class="dark wy-sec" style="border:0;background:var(--dd)"><div class="w wy-grid">
+ <div><span class="wy-k">1 &middot; Counting to remember</span><h2>287 plaques, one for each woman</h2><p>A count is also a memorial. In Aalborg, 287 plaques commemorate the women killed in Denmark from 2000 to 2021. Relatives are contacted first and can ask for a plaque to be left out. In Spain, Feminicidio.net has done the same since 2010. They count publicly, so that the women are not forgotten in public.</p><p class="note">Source: <a href="https://oakfnd.org/?p=44483">Oak Foundation, partner story on the Center for Violence Prevention</a>. <a href="https://feminicidio.net/feminicidio-net-entre-la-denuncia-y-el-duelo-publico-por-las-victimas-del-feminicidio">Feminicidio.net on public mourning</a>.</p></div>
+ <div class="plq" data-anim="plq" role="img" aria-label="287 small plaques appear one by one."></div>
+</div></div>
+
+<div class="wy-sec"><div class="w wy-grid">
+ <div><span class="wy-k">2 &middot; The Nordic paradox</span><h2>High equality, high levels of violence</h2><p>Nearly half of the women asked in Denmark have experienced violence or sexual abuse in their lifetime. That is well above the EU average. Equality on paper does not protect women at home.</p><p class="note">Source: EU survey on gender-based violence, as reported by <a href="https://www.altinget.dk/social/artikel/professor-danmark-ligger-i-top-fem-over-kvindemord-og-partnervold-men-vi-vender-det-blinde-oeje-til">Altinget</a>.</p></div>
+ <div class="pb" data-anim="bars">
+  <div><div class="l"><span>Denmark: violence or sexual abuse</span><span class="v" data-count="47.5" data-dec="1" data-suffix="%">0%</span></div><div class="t"><div class="f o" data-w="47.5"></div></div></div>
+  <div><div class="l"><span>EU average</span><span class="v" data-count="30.5" data-dec="1" data-suffix="%">0%</span></div><div class="t"><div class="f" data-w="30.5"></div></div></div>
+  <div><div class="l"><span>Denmark: violence by a partner</span><span class="v" data-count="25.7" data-dec="1" data-suffix="%">0%</span></div><div class="t"><div class="f o" data-w="25.7"></div></div></div>
+  <div><div class="l"><span>EU average</span><span class="v" data-count="17.7" data-dec="1" data-suffix="%">0%</span></div><div class="t"><div class="f" data-w="17.7"></div></div></div>
+ </div>
+</div></div>
+
+<div class="wy-sec pale"><div class="w wy-grid">
+ <div><span class="wy-k">3 &middot; Who killed her</span><h2>Most were killed by a partner or an ex-partner</h2><p>Of the more than 400 women and girls registered in Denmark since 2000, 65% were killed by a partner or an ex-partner. The rest were killed by family members, others they knew, or strangers. A watch counts them all.</p><div class="lgd"><span><i style="background:var(--o)"></i>Partner or ex-partner, 65%</span><span><i style="background:var(--b)"></i>Others</span></div><p class="note" style="margin-top:10px">One dot for each of 400 women. Source: Femicide Watch Denmark.</p></div>
+ <div class="field" data-anim="field" role="img" aria-label="400 dots. 65 percent are coral, for women killed by a partner or ex-partner."></div>
+</div></div>
+
+<div class="wy-sec"><div class="w wy-grid">
+ <div><span class="wy-k">4 &middot; No single source</span><h2>The news found only half</h2><p>In 2024, Statistics Denmark recorded ten killings of women. Only five of them could be found through the media. A count built only on news stories would have missed half. That is why a watch combines court documents, official figures and the media.</p><p class="note">Source: Femicide Watch Analysis 2024. <a href="#counts">See the gap in other countries</a>.</p></div>
+ <div class="twin" data-anim="twin">
+  <div><span>Statistics Denmark</span><b data-count="10">0</b><div class="row10" data-n="10"></div></div>
+  <div class="o"><span>Found through the media</span><b data-count="5">0</b><div class="row10" data-n="10" data-ghost="5"></div></div>
+ </div>
+</div>
+<div class="w" style="margin-top:34px"><h3>The same gap in Catalonia, the other way round</h3><p style="max-width:70ch">Feminicidio.net documented 11 killings of women by partners and family members in Catalonia in 2025. Only five appear in the official figures. All five family killings were missing.</p>
+ <div class="cmp" data-anim="cmp">
+  <div><span><b>By a partner</b><small>5 of 6 in official figures</small></span><div class="dd" data-n="6" data-miss="1"></div></div>
+  <div><span><b>By family</b><small>0 of 5 in official figures</small></span><div class="dd" data-n="5" data-miss="5"></div></div>
+ </div>
+ <div class="lgd"><span><i style="background:var(--o)"></i>In official figures</span><span><i style="box-shadow:inset 0 0 0 2px var(--o)"></i>Missing</span></div>
+ <p class="note" style="margin-top:8px">Source: <a href="https://feminicidio.net/informe-anual-feminicidis-i-altres-assassinats-de-dones-catalunya-2025">Feminicidio.net, Catalonia 2025</a>.</p>
+</div></div>
+
+<div class="wy-sec pale"><div class="w">
+ <span class="wy-k">5 &middot; What official statistics measure</span><h2>Official figures count one kind of killing</h2><p style="max-width:70ch">Danish official figures and research focus on partner killings, with victims of both sexes. Killings by sons, fathers, brothers or strangers fall outside it. Femicide Watch adds them, so the full picture can be seen.</p>
+ <div class="nums" data-anim="nums" style="margin-top:22px">
+  <div><b data-count="61">0</b><span>partner killings in Denmark from 2017 to 2024</span></div>
+  <div><b data-count="87" data-suffix="%">0%</b><span>of the victims of partner killings were women</span></div>
+  <div><b data-count="13">0</b><span>partner killings in 2022, the highest year. The number moves a lot from year to year</span></div>
+ </div>
+ <p class="note" style="margin-top:14px">Source: VIVE, <a href="https://www.vive.dk/media/pure/mxje00gv/31064694">Partnerdrab i Danmark 2017 to 2024</a>.</p>
+ <p style="max-width:70ch;margin-top:18px">When the EU gender equality institute EIGE collected data from Denmark, it could report that 23 of the 58 people killed in 2022 were women. Figures on women killed specifically by partners or family members were not available. <span class="note">Source: <a href="https://eige.europa.eu/gender-based-violence/countries/denmark">EIGE, Denmark country profile</a>.</span></p>
+</div></div>
+
+<div class="wy-sec"><div class="w">
+ <span class="wy-k">Publications</span><h2>Read the analyses behind the numbers</h2><p style="max-width:70ch">Every year Femicide Watch Denmark publishes what it has found. Feminicidio.net does the same for Spain and Catalonia, with rates per million women and a balance since 2010. Partners in the network can build on both.</p>
+ <div class="pubs">
+  <a class="pub" href="https://www.centerforvoldsforebyggelse.com/udgivelser/femicide-watch-femicide-in-denmark-and-greenland-2024"><div class="cov"><small>Femicide Watch Denmark</small><b>Femicide in Denmark and Greenland 2024</b></div><p><span class="tg">Analysis</span><br>The first analysis to include Greenland.</p></a>
+  <a class="pub" href="https://www.centerforvoldsforebyggelse.com/udgivelser/femicide-watch-analyse-2023"><div class="cov o"><small>Femicide Watch Denmark</small><b>Femicide Watch Analysis 2023</b></div><p><span class="tg">Analysis</span><br>The 2023 analysis of femicide in Denmark.</p></a>
+  <a class="pub" href="https://www.centerforvoldsforebyggelse.com/udgivelser/minianalyse-af-danske-femicides-2022"><div class="cov p"><small>Femicide Watch Denmark</small><b>Mini analysis of Danish femicides 2022</b></div><p><span class="tg">Analysis</span><br>The first, short analysis.</p></a>
+  <a class="pub" href="#library"><div class="cov p"><small>Femicide Watch Global</small><b>Data Book</b></div><p><span class="tg">Method</span><br>How to collect, anonymise and share data. Draft, December 2026.</p></a>
+  <a class="pub" href="https://feminicidio.net/wp-content/uploads/2026/11/INFORME-FEMINICIDIOS-2025-LR-1.pdf"><div class="cov"><small>Feminicidio.net, Spain</small><b>Feminicidios y otros asesinatos de mujeres 2025</b></div><p><span class="tg">From Spain</span><br>101 cases documented in Spain in 2025.</p></a>
+ </div>
+</div></div>
+
+<div class="dark wy-sec" style="border:0"><div class="w wy-grid">
+ <div><span class="wy-k">7 &middot; Why it matters</span><h2>Killings rarely come out of nowhere</h2><p>Partner killings usually follow a pattern of control that grows over time. When we count every woman and look at what happened before, we can see where help could have come in time. Counting is the first step to prevention.</p>
+ <div class="wy-cta"><a href="#prevent">See the eight stages</a><a href="#share">Start a watch in your country</a></div></div>
+ <div><div class="steps" data-anim="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="note">The pattern before a partner killing, in eight stages. Jane Monckton-Smith (2020).</p></div>
+</div></div>
+</section>
+
+<!-- TWO COUNTS -->
+<style>
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.dots{border-radius:14px;padding:18px;background:var(--l)}.dots.o{background:var(--pp)}
+.dots b{display:block;font:700 clamp(34px,6vw,62px)/1 Lora,serif;color:var(--d)}
+.dg{display:flex;flex-wrap:wrap;gap:4px;margin-top:14px;align-content:flex-start}.dg i{width:11px;height:11px;border-radius:50%;background:var(--d)}.o .dg i{background:var(--o)}.dg.lg i{width:34px;height:34px}.dg i.x{background:none!important;border:2px solid var(--t)}
+.read{font:500 21px/1.4 Lora,serif;color:var(--d);max-width:44ch}
+</style>
+<section class="view" id="v-counts"><div class="band"><div class="w">
+ <h1>No single source finds every woman</h1><p style="margin-top:12px;font-size:19px">We show the state's count and the civil society count next to each other. The gap is a finding in itself.</p>
+ <div class="row" id="exb" role="group" aria-label="Choose an example"></div><div id="ex" aria-live="polite"></div></div></div>
+</section>
+
+<!-- REGIONS -->
+<style>
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 28px}.facts b{display:block;font:700 clamp(30px,5vw,50px)/1.05 Lora,serif;color:var(--d)}.facts span{font-size:16px;line-height:1.35;display:block}
+.rl{display:grid;gap:7px;margin:12px 0}.rl div{display:grid;grid-template-columns:minmax(0,132px) 1fr 74px;gap:10px;align-items:center;font-size:16px;line-height:1.2}.rl i{display:block;height:20px;border-radius:4px;background:var(--b);min-width:3px}.rl .law i{background:var(--o)}.rl .p span{font-weight:700;color:var(--d)}.rl em{font:700 16px Lora,serif}.rl small{font:14px "Times New Roman",serif;color:#3b5a63}
+.lg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}.lg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.idea{background:var(--pp);border-radius:16px;padding:22px;margin-top:28px}.idea dl{margin:12px 0 0;display:grid;grid-template-columns:150px 1fr;gap:8px 18px}.idea dt{font:700 16px Lora,serif;color:var(--d)}.idea dd{margin:0}
+@media(max-width:600px){.idea dl{grid-template-columns:1fr;gap:2px}.idea dd{margin-bottom:10px}}
+</style>
+<section class="view" id="v-regions"><div class="band"><div class="w"><h1>Regions side by side</h1><p style="margin-top:12px;font-size:19px">Official figures show where to look. Our partners’ data can show why.</p>
+<select id="rg" aria-label="Choose a region" style="border-radius:10px;width:100%;max-width:420px"></select><div id="rgo" aria-live="polite"></div></div></div></section>
+
+<!-- CATEGORIES -->
+<style>
+.houses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:22px 0}
+.houses article{border-radius:14px;padding:16px;background:var(--l);transition:background .2s}.houses article.hit{background:var(--o)}
+.houses svg{display:block;width:100%;height:96px}.houses p{font-size:15.5px;margin:0}
+.quiz{border-radius:18px;padding:24px}.quiz fieldset{border:0;padding:0;margin:0 0 18px}.quiz legend{font:700 19px Lora,serif;margin-bottom:8px}
+#ans{font:500 21px/1.4 Lora,serif;border-top:2px solid var(--o);padding-top:16px}
+@media(max-width:900px){.houses{grid-template-columns:1fr 1fr}}
+</style>
+<section class="view" id="v-method"><div class="band"><div class="w">
+ <h1>A shared core, room for national practice</h1><p style="margin-top:12px;font-size:19px">Femicide happens in relationships, in families and among strangers. Categories 1 to 3 follow the UN statistical framework, so countries can be compared. Our Advisory Board agreed them in August 2026.</p>
+ <div class="houses" id="houses"></div>
+ <div class="quiz dark"><h2>Which category is my case?</h2><div id="quiz"></div><div id="ans" aria-live="polite"></div></div>
+</div></div></section>
+
+<!-- COUNTRY -->
+<style>
+.why{background:var(--l);border-radius:16px;padding:20px 22px;margin-bottom:26px}.why h2{font-size:24px;margin-bottom:6px}.why p:last-child{margin:0}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;margin-top:20px}
+.tiles{width:100%;height:auto;display:block}.tiles g{cursor:pointer}.tiles text{font:700 15px Lora,serif;pointer-events:none}
+.hb{display:grid;gap:9px}.hb div{display:grid;grid-template-columns:minmax(0,150px) 1fr 34px;gap:10px;align-items:center;font-size:16px}.hb i{display:block;height:20px;border-radius:4px;background:var(--d)}.hb .u i{background:repeating-linear-gradient(45deg,var(--b) 0 5px,#fff 5px 9px)}.hb b{font-family:Lora,serif;text-align:right}
+.yrs{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:8px}.yrs div{flex:1;text-align:center;font-size:14px}.yrs i{display:block;background:var(--t);border-radius:4px 4px 0 0}.yrs .new i{background:var(--o)}
+.closed{background:var(--l);border-radius:12px;padding:16px;font-size:16px}
+.cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}.cl div{border:1px solid var(--b);border-radius:10px;padding:12px 14px;font-size:16px;line-height:1.4}.cl b{font-family:Lora,serif;color:var(--d)}
+@media(max-width:820px){.cg{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-country"><div class="band"><div class="w">
+<div class="why"><h2>What is this page?</h2><p>Every country in the network gets a page like this one. The partner sends a file, chooses what may be shown, and the website builds the page.</p><p>No partner has data on the map yet, so here you see an invented country, <b>Sampleland</b>. When you send the test file under <a href="#share">Share data</a>, its cases show up here in coral.</p></div>
+ <span class="fake">Sampleland is invented. All its figures are test data.</span>
+ <h1 style="margin-top:14px" id="ctitle"></h1><p id="csub" style="font-size:19px;margin-top:10px"></p>
+ <div class="row" id="cf" role="group" aria-label="Filter"></div>
+ <div class="cg"><div id="cmap"></div><div id="cbars"></div></div></div></div>
+ <div class="band peach"><div class="w"><h2>What this count does not show</h2><p id="gaps"></p></div></div>
+ <div class="band"><div class="w"><h2>Cases</h2><div id="cases"></div><h2 style="margin-top:34px">Name the source</h2><p id="cite" class="closed"></p><button id="copy">Copy citation</button></div></div>
+</section>
+
+
+<!-- NIGERIA -->
+<section class="view" id="v-nigeria"><div class="band"><div class="w">
+<span class="fake">Pilot page. Built from DOHS Cares Foundation's public observatory, with their permission of 23 December 2026. Not online.</span>
+<h1 style="margin-top:14px">Nigeria</h1>
+<p style="font-size:19px;margin-top:10px;max-width:68ch">Nigeria has no official national database of women killed because of their gender. DOHS Cares Foundation has documented every case it can find since January 2024.</p>
+<div class="big" style="margin:22px 0 0;border-radius:14px"><div class="w"><div><b>197</b><span>women and girls killed in 172 cases in 2025</span></div><div><b>150</b><span>killed in 136 cases in 2024</span></div><div><b>436</b><span>deaths in 368 cases in the observatory's database, January 2024 to September 2026</span></div></div></div>
+<p class="note" style="margin-top:10px">2024 and 2025: DOHS Cares Foundation's annual femicide reports. The database below is still being filled in for 2024, so its yearly totals are lower than the reports.</p>
+<div class="cg" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+<div><h3>Where: the ten states with most cases</h3><div class="hb"><div class=""><span>Delta</span><i style="width:100%"></i><b>30</b></div><div class=""><span>Lagos</span><i style="width:97%"></i><b>29</b></div><div class=""><span>FCT (Abuja)</span><i style="width:70%"></i><b>21</b></div><div class=""><span>Rivers</span><i style="width:63%"></i><b>19</b></div><div class=""><span>Ogun</span><i style="width:63%"></i><b>19</b></div><div class=""><span>Anambra</span><i style="width:60%"></i><b>18</b></div><div class=""><span>Ondo</span><i style="width:57%"></i><b>17</b></div><div class=""><span>Oyo</span><i style="width:53%"></i><b>16</b></div><div class=""><span>Kano</span><i style="width:50%"></i><b>15</b></div><div class=""><span>Enugu</span><i style="width:47%"></i><b>14</b></div></div></div>
+<div><h3>Who killed her</h3><div class="hb"><div class=""><span>Husband</span><i style="width:70%"></i><b>50</b></div><div class=""><span>Boyfriend</span><i style="width:48%"></i><b>34</b></div><div class=""><span>Acquaintance</span><i style="width:35%"></i><b>25</b></div><div class=""><span>Intimate partner</span><i style="width:28%"></i><b>20</b></div><div class=""><span>Son</span><i style="width:24%"></i><b>17</b></div><div class=""><span>Unknown assailants</span><i style="width:14%"></i><b>10</b></div><div class=""><span>Kidnappers</span><i style="width:13%"></i><b>9</b></div><div class=""><span>Father</span><i style="width:10%"></i><b>7</b></div><div class=""><span>Neighbour</span><i style="width:10%"></i><b>7</b></div><div class="u"><span>Not stated</span><i style="width:100%"></i><b>71</b></div></div><p class="note">As described in the reports. Partners and ex-partners together: at least 114 cases.</p></div>
+</div>
+<div class="cg" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+<div><h3>Stated reason or context</h3><div class="hb"><div class=""><span>Domestic violence</span><i style="width:74%"></i><b>67</b></div><div class=""><span>Ritual killing</span><i style="width:34%"></i><b>31</b></div><div class=""><span>Rape</span><i style="width:18%"></i><b>16</b></div><div class=""><span>Allegations of infidelity</span><i style="width:14%"></i><b>13</b></div><div class=""><span>Witchcraft accusations</span><i style="width:10%"></i><b>9</b></div><div class=""><span>Drugs or alcohol</span><i style="width:10%"></i><b>9</b></div><div class=""><span>Argument</span><i style="width:9%"></i><b>8</b></div><div class="u"><span>Not stated</span><i style="width:100%"></i><b>91</b></div></div></div>
+<div><h3>Weapon</h3><div class="hb"><div class=""><span>Knife</span><i style="width:22%"></i><b>41</b></div><div class=""><span>Machete or cutlass</span><i style="width:19%"></i><b>35</b></div><div class=""><span>Hands or fists</span><i style="width:14%"></i><b>27</b></div><div class=""><span>Gun</span><i style="width:10%"></i><b>18</b></div><div class=""><span>Poison</span><i style="width:6%"></i><b>11</b></div><div class=""><span>Fire or petrol</span><i style="width:4%"></i><b>7</b></div><div class="u"><span>Not stated</span><i style="width:100%"></i><b>189</b></div></div><h3 style="margin-top:24px">Age</h3><div class="hb"><div class=""><span>Under 18</span><i style="width:20%"></i><b>36</b></div><div class=""><span>18 to 29</span><i style="width:35%"></i><b>63</b></div><div class=""><span>30 to 44</span><i style="width:24%"></i><b>43</b></div><div class=""><span>45 to 59</span><i style="width:10%"></i><b>19</b></div><div class=""><span>60 or over</span><i style="width:14%"></i><b>25</b></div><div class="u"><span>Not stated</span><i style="width:100%"></i><b>182</b></div></div></div>
+</div>
+<p class="note" style="margin-top:14px">Counts from the observatory's 368 cases. Striped bars mean the information was not in the source. No names, dates or places are shown here.</p>
+</div></div>
+<div class="band peach"><div class="w"><h2>What this count does not show</h2><p>The cases come from media reports, families and partners. Killings that never reach the news are missing, especially in the North. For half of the women the age is not known, and for one in five the relationship to the killer is not known. Ritual killings, killings by kidnappers and bandits, and killings after rape are counted, so the picture is wider than partner killings.</p></div></div>
+<div class="band pale"><div class="w"><h2>Who counts in Nigeria</h2><ul>
+<li><a href="https://www.dohscares.org/femicide-observatory">DOHS Cares Foundation, Femicide Observatory</a>. Case database by state, relationship, cause and method. Publishes annual reports and, with families' consent, the names of the women in remembrance.</li>
+<li>FAME Foundation runs a femicide tracker that logged more than 200 reported killings of women and girls in 2026.</li>
+<li>Amnesty International counted 149 women and girls killed in 2024.</li>
+<li>No state agency publishes national data on femicide.</li></ul></div></div>
+<div class="band"><div class="w"><h2>The law</h2><ul>
+<li><b>Violence Against Persons (Prohibition) Act 2015.</b> The main federal law on violence against women, covering spousal battery, harmful widowhood practices and more. Each state must adopt it. Around 34 to 35 of 36 states have done so. Kano had not as of March 2026.</li>
+<li><b>No femicide offence.</b> Killings are tried as murder under the Criminal Code in the South and the Penal Code in the North. DOHS Cares Foundation has drafted a femicide bill.</li>
+<li><b>Pressure on the law.</b> Nigeria's 2025 report to the CEDAW Committee noted a bill before the Senate to repeal the VAPP Act.</li>
+<li><b>Maputo Protocol.</b> Nigeria has ratified the African protocol on women's rights. Researchers argue that the lack of a femicide law breaches it.</li></ul></div></div>
+<div class="band pale"><div class="w"><h2>Research</h2><ul>
+<li>Chinonye, J. O. (2024). <a href="https://digitalcommons.uri.edu/cgi/viewcontent.cgi?article=1410&context=dignity">Why Nigeria Needs a Femicide Law</a>. Dignity, 9(2).</li>
+<li><a href="https://journals.abuad.edu.ng/gtj/article/view/2873">The Scourge of Femicide in Africa: A Comparative Analysis of Nigeria and South Africa</a> (2026). Points to ritual killing as a driver of femicide in Nigeria.</li>
+<li><a href="https://www.researchgate.net/publication/357113220_Pattern_of_rape_and_femicide_during_COVID-19_lockdown_content_and_discourse_analysis_of_digital_media_reports_in_Nigeria">Pattern of rape and femicide during COVID-19 lockdown</a>. Journal of Gender Studies, 33(1).</li>
+<li>Agbese, A. (2021). <a href="https://www.neliti.com/publications/434113/three-newspapers-coverage-of-intimate-partner-violence-against-women-in-nigeria">Three Newspapers' Coverage of Intimate Partner Violence Against Women in Nigeria, 2015-2017</a>. Found that newspapers blamed the victims.</li>
+<li><a href="https://digitalcommons.wcl.american.edu/cgi/viewcontent.cgi?article=2071&context=hrbrief">Femicide is a Human Rights Violation, not a Cultural Consequence: Why Nigeria is Violating the Maputo Protocol</a>. Human Rights Brief.</li>
+<li><a href="https://www.dataphyte.com/issue/senorrita/2026/12/where-threats-to-nigerian-womens-safety-are-most-prevalent">Dataphyte (December 2026)</a>: analysis of DOHS data by state.</li></ul></div></div>
+<div class="band"><div class="w"><h2>Name the source</h2><p class="closed">Data: DOHS Cares Foundation, Femicide Observatory, January 2024 to September 2026, www.dohscares.org/femicide-observatory. Shared through Femicide Watch Global.</p></div></div>
+</section>
+
+<!-- SHARE -->
+<style>
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:20px 0;padding:0;list-style:none}.st li{border-top:6px solid var(--b);padding-top:8px;font:700 16px Lora,serif;color:var(--t)}.st .done{border-color:var(--d);color:var(--d)}.st .now{border-color:var(--o);color:var(--ink)}
+textarea{width:100%;min-height:270px;font:15px/1.5 ui-monospace,Menlo,monospace;border:1.5px solid var(--b);border-radius:12px;padding:12px;white-space:pre;overflow:auto;font-size:16px;color:var(--ink);background:#fff}
+.chk{display:grid;gap:10px;margin:16px 0}.chk>div{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border-radius:12px;padding:12px 16px;background:var(--pp)}.chk>div.ok{background:var(--l)}.chk p{margin:0;flex:1 1 260px}
+.perm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}.perm fieldset{border:0;padding:0;margin:0}.perm legend{font:700 19px Lora,serif;color:var(--d);margin-bottom:4px}.perm label{display:flex;gap:10px;align-items:center;min-height:44px}.perm input{width:20px;height:20px;accent-color:var(--d);flex:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}.two button{text-align:left;border-radius:14px;padding:18px;height:100%;font-weight:400;line-height:1.45}.two b{display:block;font-size:20px;margin-bottom:4px}
+@media(max-width:700px){.perm,.two{grid-template-columns:1fr}.st li{font-size:14px}}
+</style>
+<section class="view" id="v-share"><div class="band"><div class="w"><h1>Your data stays yours</h1><p style="margin-top:12px;font-size:19px">Test how a partner sends data, from file to map. Nothing you type leaves this page. Use invented cases only.</p><ol class="st" id="st"></ol><div id="step" aria-live="polite"></div></div></div></section>
+
+<!-- IMPORT -->
+<style>
+.im{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:start;margin-top:20px}.im svg{width:100%;height:auto;display:block}.im svg text{font:700 26px Lora,serif}
+.fnd{margin:0;padding:0;list-style:none}.fnd li{border-top:1.5px solid var(--b);padding:11px 0;font-size:17px;line-height:1.4}.fnd b{font-family:Lora,serif;color:var(--d)}
+.tw{overflow-x:auto;margin-top:14px}.tw table{border-collapse:collapse;min-width:640px;width:100%;font-size:16px;line-height:1.3}.tw th{font:700 15px Lora,serif;text-align:left;color:var(--d);border-bottom:3px solid var(--d);padding:8px 12px 8px 0}.tw td{border-bottom:1px solid var(--b);padding:9px 12px 9px 0;vertical-align:top}.tw .bad{background:var(--pp)}.tw .gone td{text-decoration:line-through;color:#5d757d}
+.mp{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:12px}.mp div{border-top:1.5px solid var(--b);padding:9px 0;font-size:16px;line-height:1.35}.mp b{display:block;font:700 17px Lora,serif;color:var(--d)}
+@media(max-width:820px){.im{grid-template-columns:1fr}.mp{grid-template-columns:1fr}}
+</style>
+
+
+<!-- PREVENT -->
+<style>
+.stage{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;align-items:end;margin:20px 0}.dark .stage button:not([aria-pressed=true]){background:var(--p);color:var(--dd)}.stage button{border-radius:8px 8px 0 0;border:0;color:var(--dd);background:var(--p);padding:8px 2px;font-size:20px;align-items:flex-end}
+.dark .stage button[aria-pressed=true]{background:var(--o);color:var(--dd);box-shadow:0 0 0 3px #fff}
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.recs div{border-top:5px solid var(--o);padding-top:12px}
+@media(max-width:760px){.recs{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-prevent"><div class="band dark"><div class="w"><h1>From counting to preventing</h1><p style="margin-top:12px;font-size:19px">Intimate partner homicide rarely happens in the heat of the moment. Tap a stage.</p><div class="stage" id="stage"></div><h2 id="sh"></h2><p id="sd" style="font-size:20px" aria-live="polite"></p><p class="note">Jane Monckton-Smith's eight stages (2020), based on 372 cases in England.</p></div></div>
+<div class="band"><div class="w"><h2>What each watch asks its own government for</h2><p>Every partner can publish its recommendations here and update them. Denmark is the first example.</p><div class="recs"><div><h3>Help within 24 hours</h3><p>Free specialised support, with first contact within 24 hours.</p></div><div><h3>Risk assessment everywhere</h3><p>Nationwide MARAC and mandatory risk assessment, starting with a pilot in four police districts.</p></div><div><h3>A category of its own</h3><p>A separate registration category for gender-based killings, and a national body to monitor the Istanbul Convention.</p></div></div></div></div>
+</section>
+
+<!-- OBSERVATORIES -->
+<style>.ob{margin-top:22px}.ob h2{font-size:24px;margin:30px 0 4px}.ob ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:32px}.ob li{border-top:1.5px solid var(--b);padding:12px 0 14px}.ob b,.ob a{font:700 18px/1.3 Lora,serif}.ob a{display:inline-block;padding:3px 0}.ob b{color:var(--ink)}.ob small{display:block;font-size:15.5px;color:#3b5a63}</style>
+<section class="view" id="v-watch"><div class="band"><div class="w"><h1>Who counts, and where</h1><p style="margin-top:12px;font-size:19px">Observatories, databases and institutions that collect data on femicide. Being on this list does not mean that they are part of our network.</p><select id="or" aria-label="Choose a region" style="border-radius:10px;width:100%;max-width:420px"></select><div class="ob" id="ob"></div></div></div></section>
+
+<!-- LIBRARY -->
+<style>.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:4px 32px;margin-top:18px}.lib div{border-top:1.5px solid var(--b);padding:14px 0 18px}.lib p{margin:0;font-size:16px}.lib small{font:700 14px Lora,serif;color:var(--t)}</style>
+<section class="view" id="v-library"><div class="band"><div class="w"><h1>Learn the method</h1><div class="row" id="lf" role="group" aria-label="Filter" style="margin-top:18px"></div><div class="lib" id="lib"></div></div></div></section>
+
+<!-- ABOUT -->
+<style>.ab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}.ab>div{border-top:1.5px solid var(--b);padding:14px 0}.ab h3{color:var(--d);font-size:22px;margin:0}.ab .r{font:700 14px Lora,serif;color:var(--t);margin:4px 0 8px}.ab p{margin:0 0 8px;font-size:16px}.ab a{color:var(--d)}.orig{background:var(--l);border-radius:14px;padding:18px 22px;margin-top:20px}.orig p{margin:6px 0 0;font-size:17px}@media(max-width:760px){.ab{grid-template-columns:1fr}}</style>
+<section class="view" id="v-about"><div class="band"><div class="w">
+<h1>Who we are</h1>
+<p style="font-size:19px;margin-top:12px;max-width:68ch">Femicide Watch Global is a consortium of researchers, civil society organisations and officials who count the killings of women and girls, so that they can be prevented. An international Advisory Board guides how we count, classify and report.</p>
+<div class="orig"><h2 style="margin:0;font-size:22px">Where the idea comes from</h2>
+<p>On 25 November 2015, Dubravka &Scaron;imonovi&#263;, then UN Special Rapporteur on Violence against Women, called on every State to set up a femicide watch and to publish the number of femicides each year. Her 2016 report to the UN General Assembly, <a href="https://undocs.org/A/71/398">A/71/398</a>, set out how such a watch should work. Femicide Watch Global is a civil society answer to that call, and our Advisory Board adopted her model as the basis of our shared framework in February 2026.</p></div>
+<h2 style="margin-top:28px">Advisory Board</h2>
+<div class="ab">
+<div><img class="mono" src="data:image/jpeg;base64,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" alt="" width="64" height="64"><div><h3>Dubravka &Scaron;imonovi&#263;</h3><p class="r">Croatia. Former UN Special Rapporteur on Violence against Women (2015 to 2021)</p><p>Launched the UN Femicide Watch initiative. Former Chairperson of the UN CEDAW Committee, and co-chair of the committee that drafted the Istanbul Convention.</p><p><a href="https://undocs.org/A/71/398">A/71/398 (2016)</a> &middot; <a href="https://undocs.org/A/76/132">A/76/132 (2021)</a></p></div></div>
+<div><img class="mono" src="data:image/jpeg;base64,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" alt="" width="64" height="64"><div><h3>Myrna Dawson</h3><p class="r">Canada. Professor of Sociology, University of Guelph</p><p>Founder and director of the Canadian Femicide Observatory for Justice and Accountability. Co-editor of the Routledge International Handbook on Femicide and Feminicide (2023).</p><p><a href="https://femicideincanada.ca">femicideincanada.ca</a></p></div></div>
+<div><img class="mono" src="data:image/jpeg;base64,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" alt="" width="64" height="64"><div><h3>Irine Chikhladze</h3><p class="r">Georgia. Deputy Public Defender (Ombudsman) of Georgia</p><p>The Public Defender has monitored every femicide and attempted femicide case in Georgia since 2016, in answer to the UN call.</p><p><a href="https://ombudsman.ge/eng/spetsialuri-angarishebi/femitsidisa-da-femitsidis-mtsdelobis-sakmeta-analizi-2022">Femicide monitoring reports</a></p></div></div>
+<div><img class="mono" src="data:image/jpeg;base64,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" alt="" width="64" height="64"><div><h3>Alejandra Otamendi</h3><p class="r">Argentina. Professor and Researcher, Gino Germani Research Institute, University of Buenos Aires</p><p>Has worked on Argentina's National Registry of Femicides and designed the survey for the Ibero-American Register of Femicides, covering 15 countries. Serves on the Board in her academic capacity.</p><p><a href="https://om.csjn.gov.ar/om/registros/iberoamericano">Ibero-American Register of Femicides</a></p></div></div>
+</div>
+<h2 style="margin-top:28px">How the Board works</h2>
+<p style="font-size:17px;max-width:68ch">The Board meets online about twice a year and decides by consensus. It reviews the shared method and the case categories, and approves major changes before they reach partners. Partners keep their own national rules and own their data. Comparisons between countries are never turned into rankings.</p>
+<h2 style="margin-top:28px">Secretariat</h2>
+<p style="font-size:17px;max-width:68ch">The Secretariat is hosted by the Center for Violence Prevention in Denmark, which began counting femicides in Denmark in 2021. It coordinates the network, trains partners and checks data. Contact: <a href="mailto:kontakt@talomvold.dk" style="color:var(--d)">kontakt@talomvold.dk</a>.</p>
+</div></div></section>
+
+<!-- PLAN -->
+<style>.plan{display:grid;gap:0;margin-top:20px}.plan>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) 150px;gap:18px;border-top:1.5px solid var(--b);padding:14px 0}.plan p{margin:0;font-size:16px}.ph{font:700 15px Lora,serif;border-radius:6px;padding:5px 10px;align-self:start;text-align:center;background:var(--l);color:var(--d)}.ph.a{background:var(--d);color:#fff}.ph.b{background:var(--o);color:var(--dd)}@media(max-width:760px){.plan>div{grid-template-columns:1fr;gap:6px}.ph{justify-self:start}}</style>
+<section class="view" id="v-plan"><div class="band"><div class="w"><h1>What we built on</h1><p style="margin-top:12px;font-size:19px">Each part of this prototype comes from something that already works, here or at a partner.</p><div class="plan" id="plan"></div></div></div></section>
+</main>
+<footer class="dark" style="padding:28px 0"><div class="w row" style="gap:20px"><img src="cfv-white.png" alt="Center for Voldsforebyggelse" style="height:84px"><p style="margin:0;flex:1 1 260px">Prototype for testing, December 2026. The Femicide Watch Global Secretariat is hosted by the Center for Violence Prevention, Denmark. Contact: kontakt@talomvold.dk</p></div></footer>
+
+<style id="polish">
+/* Polish 24.12.2026 */
+.top button{flex:none;display:inline-block;max-width:none;white-space:nowrap;padding:8px 18px;font-size:15px;min-height:40px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.top button:hover{background:#fff;border-color:#fff}
+@media(max-width:520px){.top .wide-only{display:none}.top img{height:40px}.top b{font-size:19px}}
+nav{box-shadow:0 1px 0 rgba(255,255,255,.08)}
+nav a{transition:border-color .15s,background .15s}nav a:hover{background:rgba(255,255,255,.07)}
+#subnav{max-width:none;padding-inline:max(20px,calc((100% - 1160px)/2))}
+@media(max-width:700px){#nav{mask-image:linear-gradient(90deg,#000 82%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent)}}
+.card{min-height:150px;box-shadow:0 10px 30px rgba(0,30,40,.25)}
+.big .w{grid-template-columns:1.5fr 1fr 1fr;gap:0;padding-block:26px 18px}
+.big .w>div{padding:0 22px;border-left:2px solid rgba(0,62,79,.22)}.big .w>div:first-child{padding-left:0;border-left:0}
+.big b{letter-spacing:-.01em;margin-bottom:6px}.big span{font-size:16px;line-height:1.4;display:block;max-width:30ch}
+.big .src{grid-column:1/-1;margin:16px 0 0;font-size:14px;opacity:.8;max-width:none}
+@media(max-width:600px){.big .w{grid-template-columns:1fr 1fr}.big .w>div:first-child{grid-column:1/-1;padding:0 0 14px;border-bottom:2px solid rgba(0,62,79,.22);margin-bottom:14px}.big .w>div:nth-child(2){padding-left:0;border-left:0}}
+.rates div>span:first-child{font:700 17px Lora,serif}
+.rates div>span:last-child:not(.bar){display:block}
+.track{background:var(--l);border-radius:6px}
+.bar{transition:width .6s ease}.bar.hi{background:var(--o);color:var(--dd)}
+.tz a{position:relative;border:0;border-top:5px solid var(--o);box-shadow:0 1px 0 var(--b),0 4px 14px rgba(0,62,79,.06);transition:transform .15s,box-shadow .15s;padding-bottom:40px}
+.tz a:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,62,79,.14)}
+.tz a::after{content:"\2192";position:absolute;left:18px;bottom:12px;font:700 20px Lora,serif;color:var(--o)}
+.orig{border-left:6px solid var(--o);background:var(--pp)}
+.ab>div{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start}
+.mono{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--d);color:#fff;font:700 20px Lora,serif;letter-spacing:.02em}
+.ab>div:nth-child(even) .mono{background:var(--o);color:var(--dd)}
+@media(max-width:520px){.ab>div{grid-template-columns:48px 1fr;gap:12px}.mono{width:48px;height:48px;font-size:16px}}
+img.mono{object-fit:cover;background:var(--l)}
+.lang{flex:none;color:#fff;font:700 14px Lora,serif;text-decoration:none;padding:7px 12px;border:1.5px solid #ffffff70;border-radius:999px}.lang:hover{background:#ffffff18}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="app.js?v=8"></script>
+<script src="why.js?v=2"></script>
+<script src="i18n-es.js?v=2"></script>
+</body></html>
