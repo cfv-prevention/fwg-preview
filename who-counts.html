@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<meta name="robots" content="noindex, nofollow">
+<title>Who counts · Femicide Watch Global</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+.pg{width:1280px;min-height:3227px;font-family:Lora,'Times New Roman',serif;color:#00556B;background:#FFFFFF}
+.nav{background:#00556B;color:#FFFFFF;padding:18px 60px;display:flex;align-items:center;justify-content:space-between}.nav a{color:#D5E3E7;font-size:16px}
+.k{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;color:#00556B}
+.hero{padding:52px 60px 44px;background:linear-gradient(180deg,#A9C6CE,#E3EDF0)}
+.hero h1{margin:0 0 14px;font-size:56px;line-height:1.08;max-width:980px}
+.hero p{margin:0;font-size:19px;line-height:1.55;max-width:820px}
+.nums{display:flex;gap:56px;margin-top:28px}.nums b{display:block;font-size:48px;line-height:1}.nums span{font-size:15px}
+.body{padding:36px 60px 56px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chips button{font:700 15px Lora,'Times New Roman',serif;border:1.5px solid #00556B;border-radius:99px;padding:9px 16px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#E3EDF0;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.card a,.card b.nm{font-size:18px;font-weight:700;line-height:1.3;color:#00556B}
+.card small{font-size:14.5px;color:#397B8D}
+.tg{align-self:flex-start;font-size:12.5px;font-weight:700;border-radius:99px;padding:2px 10px;background:#FFFFFF;color:#00556B}
+.ok{font-size:13.5px;color:#00556B}
+.add{margin-top:34px;background:#D5E3E7;border-radius:16px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.add b{display:block;font-size:22px;margin-bottom:4px}.add p{margin:0;font-size:16px;line-height:1.5}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:99px;background:#FF8B65;color:#00556B;font-weight:700;text-decoration:none;font-size:17px;white-space:nowrap}
+.foot{background:#00556B;color:#FFFFFF;padding:28px 60px;display:flex;align-items:center;justify-content:space-between}.foot a{color:#D5E3E7}
+</style>
+<style>html,body{margin:0;background:#D5E3E7}#app{width:1280px;margin:0 auto;background:#FFFFFF;box-shadow:0 0 30px rgba(0,85,107,.12)}</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="text/x-template" id="dc-tpl">
+<div class="pg">
+<div class="nav" style="background:#00556B;color:#FFFFFF;padding:16px 60px;display:flex;align-items:center;justify-content:space-between;gap:24px;font-family:Lora,'Times New Roman',serif"><a href="index.html" style="font-size:24px;color:#FFFFFF;text-decoration:none">Femicide Watch <span style="font-size:17px;color:#A9C6CE">Global</span></a><nav aria-label="Main" style="display:flex;align-items:center;gap:22px"><a href="index.html" style="color:#D5E3E7;font-size:15.5px;text-decoration:none">The map</a><a href="why-it-matters.html" style="color:#D5E3E7;font-size:15.5px;text-decoration:none">Why it matters</a><a href="why-it-matters.html" style="color:#D5E3E7;font-size:15.5px;text-decoration:none">Prevention</a><a href="partners.html" style="color:#D5E3E7;font-size:15.5px;text-decoration:none">For partners</a><a href="reports.html" style="color:#D5E3E7;font-size:15.5px;text-decoration:none">Reports</a><a href="about.html" style="color:#D5E3E7;font-size:15.5px;text-decoration:none">About us</a><a href="https://www.google.com" style="background:#FFFFFF;color:#00556B;border-radius:99px;padding:7px 14px;font-weight:700;font-size:14.5px;text-decoration:none" title="Leaves this site straight away">Leave this site</a></nav></div>
+<section class="hero"><div class="k">Why · Who counts</div><h1>Who counts, and where</h1><p>Observatories, databases and institutions that collect data on femicide. Being on this list does not mean that they are part of our network.</p>
+<div class="nums"><div><b>43</b><span>organisations and institutions</span></div><div><b>29</b><span>observatories</span></div><div><b>7</b><span>regions</span></div></div></section>
+<section class="body">
+<div class="chips" role="group" aria-label="Choose a region"><sc-for list="{{chips}}" as="c" hint-placeholder-count="8"><button type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button></sc-for></div>
+<div class="grid"><sc-for list="{{list}}" as="o" hint-placeholder-count="12"><div class="card"><span class="tg">{{o.t}}</span><a href="{{o.u}}" target="_blank" rel="noopener" style="display:{{o.ld}}">{{o.n}}</a><b class="nm" style="display:{{o.bd}}">{{o.n}}</b><small>{{o.where}}</small><span class="ok" style="display:{{o.pd}}">{{o.p}}</span></div></sc-for></div>
+<div class="add"><div><b>Missing an organisation?</b><p>If you count killings of women in your country, or know someone who does, write to us. We add organisations whether or not they join the network.</p></div><a class="go" href="mailto:info@femicidewatch.global">Tell us</a></div>
+</section>
+<div class="help" style="background:#D5E3E7;color:#00556B;padding:16px 60px;display:flex;justify-content:space-between;align-items:center;gap:24px;font:15.5px/1.5 Lora,'Times New Roman',serif"><span><b>Need help?</b> We cannot support individuals, but specialist services can. If you are in danger, call your local emergency number. <a href="https://nomoredirectory.org" target="_blank" rel="noopener" style="color:#00556B;font-weight:700">Find a helpline in your country</a>.</span><a href="https://www.google.com" style="background:#00556B;color:#FFFFFF;border-radius:99px;padding:9px 18px;font-weight:700;text-decoration:none;white-space:nowrap">Leave this site</a></div>
+<footer class="foot"><div style="display:flex;align-items:center;gap:16px"><img src="img/haender.png" alt="" width="70" height="68"><div><b style="font-size:24px;display:block">Femicide Watch <span style="font-size:17px;color:#A9C6CE">Global</span></b><a href="mailto:info@femicidewatch.global">info@femicidewatch.global</a></div></div><div style="display:flex;align-items:center;gap:22px"><a href="partners.html">For partners</a><a href="mailto:info@femicidewatch.global?subject=Supporting%20Femicide%20Watch%20Global" style="background:#FF8B65;color:#00556B;font-weight:700;border-radius:99px;padding:10px 20px;text-decoration:none">Support our work</a></div></footer>
+</div>
+</script>
+<script src="dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { r: '' }; }
+renderVals() {
+var self = this, r = this.state.r;
+var OR = ["Global", "Europe", "Middle East", "Africa", "Asia", "Latin America and the Caribbean", "Northern America"];
+var OB = [{"n": "Femi(ni)cide Watch Platform", "c": "International", "r": "Global", "t": "Knowledge platform", "u": "https://femicide-watch.org/", "p": ""}, {"n": "Femicide Watch Denmark", "c": "Denmark", "r": "Europe", "t": "Observatory", "u": "https://www.femicidewatch.dk/en", "p": ""}, {"n": "Data Against Feminicide (Datos Contra el Feminicidio)", "c": "International", "r": "Global", "t": "Network and tools", "u": "https://datoscontrafeminicidio.net/en/home-2/", "p": ""}, {"n": "UNODC, data on femicide", "c": "United Nations", "r": "Global", "t": "Institution", "u": "https://data.unodc.org/datareport/hom-femicide", "p": ""}, {"n": "UN Women", "c": "United Nations", "r": "Global", "t": "Institution", "u": "https://www.unwomen.org/en/news-stories/press-release/2026/11/five-women-killed-every-hour-by-a-partner-or-close-relative-in-2025", "p": ""}, {"n": "World Bank, Women, Business and the Law", "c": "International", "r": "Global", "t": "Institution", "u": "https://wbl.worldbank.org/en/data/download-data", "p": ""}, {"n": "European Observatory on Femicide (EOF)", "c": "", "r": "Europe", "t": "Observatory", "u": "https://eof.cut.ac.cy/", "p": ""}, {"n": "European Institute for Gender Equality (EIGE)", "c": "European Union", "r": "Europe", "t": "Institution", "u": "https://eige.europa.eu/about/contact-us", "p": ""}, {"n": "EU Agency for Fundamental Rights (FRA)", "c": "European Union", "r": "Europe", "t": "Institution", "u": "", "p": ""}, {"n": "Feminicidio.net (Asociación La Sur)", "c": "Spain", "r": "Europe", "t": "Observatory", "u": "https://feminicidio.net/", "p": ""}, {"n": "Femicide Census", "c": "United Kingdom", "r": "Europe", "t": "Database", "u": "https://www.femicidecensus.org/contact/", "p": ""}, {"n": "Observatório de Mulheres Assassinadas (UMAR)", "c": "Portugal", "r": "Europe", "t": "Observatory", "u": "http://www.umarfeminismos.org/index.php", "p": ""}, {"n": "Femicide in Poland", "c": "Poland", "r": "Europe", "t": "Observatory", "u": "https://femicideinpoland.pl/", "p": ""}, {"n": "Greek Observatory on Femicide", "c": "Greece", "r": "Europe", "t": "Observatory", "u": "https://femicide.gr/", "p": ""}, {"n": "Georgian Observatory on Femicide (GIPA)", "c": "Georgia", "r": "Europe", "t": "Observatory", "u": "http://www.femicide.ge/eng", "p": ""}, {"n": "Malta Observatory on Femicide (Women’s Rights Foundation)", "c": "Malta", "r": "Europe", "t": "Observatory", "u": "https://eof.cut.ac.cy/?page_id=19", "p": ""}, {"n": "We Will Stop Femicide Platform", "c": "Turkey", "r": "Europe", "t": "Observatory", "u": "", "p": ""}, {"n": "Israel Observatory on Femicide", "c": "Israel", "r": "Middle East", "t": "Observatory", "u": "https://en.israelfemicide.org/", "p": ""}, {"n": "Africa Data Hub, Silencing Women", "c": "Kenya", "r": "Africa", "t": "Database", "u": "https://www.africadatahub.org/femicide-kenya", "p": ""}, {"n": "Femicide Count Kenya", "c": "Kenya", "r": "Africa", "t": "Observatory", "u": "", "p": ""}, {"n": "DOHS Cares Foundation", "c": "Nigeria", "r": "Africa", "t": "Observatory", "u": "https://www.dohscares.org/femicide-observatory", "p": "Link and data approved by DOHS Cares Foundation, 23 December 2026"}, {"n": "South African Medical Research Council", "c": "South Africa", "r": "Africa", "t": "Institution", "u": "", "p": ""}, {"n": "Komnas Perempuan", "c": "Indonesia", "r": "Asia", "t": "Institution", "u": "", "p": ""}, {"n": "Jakarta Feminist", "c": "Indonesia", "r": "Asia", "t": "Database", "u": "", "p": ""}, {"n": "Korea Women’s Hot-Line", "c": "South Korea", "r": "Asia", "t": "Database", "u": "", "p": ""}, {"n": "MundoSur, Mapa Latinoamericano de Feminicidios", "c": "Latin America", "r": "Latin America and the Caribbean", "t": "Observatory", "u": "https://mundosur.org/", "p": ""}, {"n": "MuMaLá, Observatorio Nacional", "c": "Argentina", "r": "Latin America and the Caribbean", "t": "Observatory", "u": "https://mumala.online/observatorio", "p": ""}, {"n": "LESFEM, Monitor de Feminicídios no Brasil", "c": "Brazil", "r": "Latin America and the Caribbean", "t": "Observatory", "u": "https://sites.uel.br/lesfem/", "p": ""}, {"n": "Red Feminista Antimilitarista, Observatorio Colombiano de Feminicidios", "c": "Colombia", "r": "Latin America and the Caribbean", "t": "Observatory", "u": "", "p": ""}, {"n": "Observatorio de Género de Alas Tensas (OGAT)", "c": "Cuba", "r": "Latin America and the Caribbean", "t": "Observatory", "u": "", "p": ""}, {"n": "Fundación ALDEA", "c": "Ecuador", "r": "Latin America and the Caribbean", "t": "Observatory", "u": "https://www.fundacionaldea.org/mapas", "p": ""}, {"n": "Observatorio Ciudadano Nacional del Feminicidio (OCNF)", "c": "Mexico", "r": "Latin America and the Caribbean", "t": "Observatory", "u": "", "p": ""}, {"n": "Observatorio de Equidad de Género", "c": "Puerto Rico", "r": "Latin America and the Caribbean", "t": "Observatory", "u": "https://observatoriopr.org/contacto", "p": ""}, {"n": "Feminicidio Uruguay", "c": "Uruguay", "r": "Latin America and the Caribbean", "t": "Observatory", "u": "https://feminicidiouruguay.net/", "p": ""}, {"n": "Utopix, Monitor de Femicidios", "c": "Venezuela", "r": "Latin America and the Caribbean", "t": "Observatory", "u": "https://wiconnect.iadb.org/osc/monitor-de-femicidios-utopix-com/", "p": ""}, {"n": "Comunidad de Derechos Humanos", "c": "Bolivia", "r": "Latin America and the Caribbean", "t": "Observatory", "u": "", "p": ""}, {"n": "Corporación Miles", "c": "Chile", "r": "Latin America and the Caribbean", "t": "Observatory", "u": "", "p": ""}, {"n": "Centro de Documentación y Estudios (CDE)", "c": "Paraguay", "r": "Latin America and the Caribbean", "t": "Observatory", "u": "", "p": ""}, {"n": "Manuela Ramos", "c": "Peru", "r": "Latin America and the Caribbean", "t": "Observatory", "u": "", "p": ""}, {"n": "Observatorio de Femicidios", "c": "Panama", "r": "Latin America and the Caribbean", "t": "Observatory", "u": "", "p": ""}, {"n": "Observatorio Voces Contra la Violencia", "c": "Nicaragua", "r": "Latin America and the Caribbean", "t": "Observatory", "u": "", "p": ""}, {"n": "Canadian Femicide Observatory for Justice and Accountability", "c": "Canada", "r": "Northern America", "t": "Observatory", "u": "https://femicideincanada.ca/contact/", "p": ""}, {"n": "Women Count USA", "c": "United States", "r": "Northern America", "t": "Database", "u": "https://womencountusa.org/", "p": ""}];
+var chips = [''].concat(OR).map(function (x) { var on = x === r; var n = x ? OB.filter(function (o) { return o.r === x; }).length : OB.length;
+  return { label: (x || 'All regions') + ' (' + n + ')', on: on ? 'true' : 'false', bg: on ? '#00556B' : '#FFFFFF', fg: on ? '#FFFFFF' : '#00556B', pick: function () { self.setState({ r: x }); } }; });
+var list = OB.filter(function (o) { return !r || o.r === r; }).map(function (o) {
+  return { n: o.n, u: o.u || '', ld: o.u ? 'block' : 'none', bd: o.u ? 'none' : 'block', t: o.t, where: (o.c ? o.c + ', ' : '') + o.r, p: o.p, pd: o.p ? 'block' : 'none' }; });
+return { chips: chips, list: list };
+}
+}
+
+DCRun(Component);
+</script>
+</body>
+</html>
